@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mal Da - Contact | CARD SOMPADOK DUCSU</title>
+<style>
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background: #f4f6f8; color: #333; }
+
+/* Navbar */
+header { 
+    width: 100%; 
+    background: #1e88e5; 
+    color: white; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 15px 30px; 
+    position: sticky; top: 0; 
+    z-index: 100; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+header h1 { font-size: 1.5em; }
+nav a { color: white; text-decoration: none; margin-left: 20px; font-weight: bold; transition:0.3s; }
+nav a:hover { color: #ffeb3b; }
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #42a5f5, #1e88e5);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+    border-bottom-left-radius: 50% 10%;
+    border-bottom-right-radius: 50% 10%;
+}
+.hero h2 { font-size: 2.5em; margin-bottom: 10px; }
+.hero p { font-size: 1.2em; }
+
+/* Contact Cards Section */
+.contact-container {
+    max-width: 1200px;
+    margin: 60px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 0 20px;
+}
+.contact-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 20px;
+}
+.contact-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+.contact-card h3 {
+    color: #1e88e5;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+.contact-card p {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    color: #555;
+}
+.contact-card a {
+    color: #1e88e5;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.contact-card a:hover { color: #1565c0; text-decoration: underline; }
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #1e88e5;
+    color: white;
+    margin-top: 50px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .hero h2 { font-size: 2em; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header>
+    <h1>Mal Da</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="profile.html">Profile</a>
+        <a href="promise.html">Promises</a>
+        <a href="achievement.html">Achievements</a>
+        <a href="vote.html">Vote</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h2>Contact Mal Da Campaign</h2>
+    <p>CARD SOMPADOK | DUCSU Election 2025</p>
+</section>
+
+<!-- Contact Cards -->
+<section class="contact-container">
+    <div class="contact-card">
+        <h3>President Contact</h3>
+        <p>Email: <a href="mailto:malda@example.com">malda@example.com</a></p>
+        <p>Phone: +880 123 456 789</p>
+        <p>Office: Main Campus, Room 101</p>
+    </div>
+
+    <div class="contact-card">
+        <h3>Vice President Contact</h3>
+        <p>Email: <a href="mailto:vp@example.com">vp@example.com</a></p>
+        <p>Phone: +880 987 654 321</p>
+        <p>Office: Main Campus, Room 102</p>
+    </div>
+
+    <div class="contact-card">
+        <h3>Secretary Contact</h3>
+        <p>Email: <a href="mailto:secretary@example.com">secretary@example.com</a></p>
+        <p>Phone: +880 112 233 445</p>
+        <p>Office: Main Campus, Room 103</p>
+    </div>
+
+    <div class="contact-card">
+        <h3>Treasurer Contact</h3>
+        <p>Email: <a href="mailto:treasurer@example.com">treasurer@example.com</a></p>
+        <p>Phone: +880 556 677 889</p>
+        <p>Office: Main Campus, Room 104</p>
+    </div>
+
+    <div class="contact-card">
+        <h3>Media & Communications</h3>
+        <p>Email: <a href="mailto:media@example.com">media@example.com</a></p>
+        <p>Phone: +880 998 877 665</p>
+        <p>Office: Main Campus, Room 105</p>
+    </div>
+
+    <div class="contact-card">
+        <h3>Support & Volunteers</h3>
+        <p>Email: <a href="mailto:support@example.com">support@example.com</a></p>
+        <p>Phone: +880 443 322 110</p>
+        <p>Office: Main Campus, Room 106</p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    &copy; 2025 Mal Da | CARD SOMPADOK | DUCSU
+</footer>
+
+</body>
+</html>

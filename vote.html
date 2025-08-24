@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vote Mal Da | CARD SOMPADOK DUCSU</title>
+<style>
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body, html { height: 100%; overflow: hidden; background: #0d0d0d; color: white; }
+
+/* Appbar / Navbar */
+header { 
+    width: 100%; 
+    background: #1e88e5; 
+    color: white; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 15px 30px; 
+    position: sticky; top: 0; 
+    z-index: 100; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+header h1 { font-size: 1.5em; }
+nav a { color: white; text-decoration: none; margin-left: 20px; font-weight: bold; transition:0.3s; }
+nav a:hover { color: #ffeb3b; }
+
+/* Voting Section */
+.vote-section {
+    height: calc(100vh - 70px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    text-align: center;
+}
+
+/* Vote Card */
+.vote-card {
+    background: rgba(0,0,0,0.7);
+    padding: 60px 50px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 2;
+}
+.vote-card h2 {
+    font-size: 5em;
+    color: #ffeb3b;
+    margin-bottom: 40px;
+    text-shadow: 0 0 20px #ffeb3b, 0 0 40px #ffeb3b;
+}
+.vote-card button {
+    background: #ff5722;
+    color: white;
+    border: none;
+    padding: 20px 60px;
+    font-size: 1.8em;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.3s, background 0.3s;
+}
+.vote-card button:hover {
+    transform: scale(1.1);
+    background: #e64a19;
+}
+
+/* Particle Effect */
+.particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #ffeb3b;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10px) translateX(0px); opacity: 0.8; }
+    100% { transform: translateY(110vh) translateX(50px); opacity: 0; }
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #1e88e5;
+    color: white;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .vote-card h2 { font-size: 3em; }
+    .vote-card button { font-size: 1.5em; padding: 15px 50px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header>
+    <h1>Mal Da</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="profile.html">Profile</a>
+        <a href="promise.html">Promises</a>
+        <a href="achievement.html">Achievements</a>
+        <a href="vote.html">Vote</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<!-- Voting Section -->
+
+
+
+
+
+  <!-- Vote Section -->
+<section id="vote" style="padding:100px 20px; text-align:center; background:#f4f6f8;">
+  <h2 style="font-size:3em; margin-bottom:40px; color:#1e88e5;">Vote for Mal Da</h2>
+  <button id="voteBtn" class="vote-btn">VOTE</button>
+</section>
+
+<!-- Overlay Animation -->
+<div id="voteOverlay">
+  <!-- Scary Image -->
+  <img id="scareImage" src="image.png" alt="Scary Image">
+
+  <!-- Hero Reveal -->
+  <div id="heroSection">
+    <div class="sunburst"></div>
+    <img id="heroImage" src="baccha.jpeg" alt="Mal Da">
+  </div>
+
+  <!-- Final Text -->
+  <div id="finalText"></div>
+</div>
+
+<style>
+/* Vote Button */
+.vote-btn {
+  padding:15px 40px;
+  font-size:1.5em;
+  font-weight:bold;
+  border:none;
+  border-radius:8px;
+  background:#1e88e5;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 8px 15px rgba(0,0,0,0.2);
+}
+.vote-btn:hover {
+  background:#1565c0;
+  transform:scale(1.05);
+  box-shadow:0 12px 25px rgba(0,0,0,0.3);
+}
+
+/* Fullscreen Overlay */
+#voteOverlay {
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  z-index:1000;
+  flex-direction:column;
+  overflow:hidden;
+  transition:opacity 1s ease;
+}
+
+/* Scary Image */
+#scareImage {
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transform:scale(1.2);
+  transition:all 0.5s ease;
+}
+
+/* Hero Section */
+#heroSection {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  opacity:0;
+  position:absolute;
+}
+#heroImage {
+  width:220px;
+  border-radius:20px;
+  opacity:0;
+  transform:translateY(-100vh) scale(0.5);
+  transition:all 1s ease;
+  box-shadow:0 15px 40px rgba(255,255,255,0.4);
+}
+.sunburst {
+  position:absolute;
+  width:200vmax;
+  height:200vmax;
+  background:radial-gradient(circle, rgba(255,255,200,0.9) 0%, rgba(255,200,0,0.6) 40%, transparent 70%);
+  border-radius:50%;
+  opacity:0;
+  transform:scale(0.2);
+  transition:all 2s ease;
+  z-index:-1;
+  animation:pulse 3s infinite ease-in-out;
+}
+
+/* Sunlight Animation */
+@keyframes pulse {
+  0% { transform:scale(0.9); opacity:0.6; }
+  50% { transform:scale(1.1); opacity:1; }
+  100% { transform:scale(0.9); opacity:0.6; }
+}
+
+/* Final Falling Text */
+#finalText {
+  position:absolute;
+  display:flex;
+  gap:10px;
+  color:white;
+  font-size:8vw;
+  font-weight:bold;
+  font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  opacity:0;
+  letter-spacing:5px;
+}
+.letter {
+  opacity:0;
+  transform:translateY(-150px) rotateX(90deg);
+  animation:fall 0.8s forwards;
+}
+@keyframes fall {
+  0% { opacity:0; transform:translateY(-150px) rotateX(90deg) scale(0.5); }
+  70% { opacity:1; transform:translateY(20px) rotateX(0) scale(1.1); }
+  100% { opacity:1; transform:translateY(0) rotateX(0) scale(1); }
+}
+</style>
+
+<script>
+const voteBtn = document.getElementById("voteBtn");
+const overlay = document.getElementById("voteOverlay");
+const scareImage = document.getElementById("scareImage");
+const heroSection = document.getElementById("heroSection");
+const heroImage = document.getElementById("heroImage");
+const sun = document.querySelector(".sunburst");
+const finalText = document.getElementById("finalText");
+
+// Step 1: Black screen + scary image
+voteBtn.addEventListener("click", ()=>{
+  overlay.style.opacity = "1";
+  overlay.style.pointerEvents = "all";
+
+  setTimeout(()=>{
+    scareImage.style.opacity = "1";
+    scareImage.style.transform = "scale(1)";
+  },1000);
+
+  // Step 2: Show Hero after 2.5 sec
+  setTimeout(()=>{
+    scareImage.style.opacity = "0";
+    heroSection.style.opacity = "1";
+    heroImage.style.opacity = "1";
+    heroImage.style.transform = "translateY(0) scale(1)";
+    sun.style.opacity = "1";
+    sun.style.transform = "scale(1)";
+  },2500);
+
+  // Step 3: Outro to black + Falling Letters
+  setTimeout(()=>{
+    heroSection.style.opacity = "0";
+  },6000);
+
+  setTimeout(()=>{
+    finalText.style.opacity = "1";
+    showFallingText("VOTE MAL DA");
+  },7000);
+});
+
+// Falling Letter Function
+function showFallingText(text){
+  finalText.innerHTML = ""; 
+  [...text].forEach((char,i)=>{
+    const span = document.createElement("span");
+    span.textContent = char;
+    span.classList.add("letter");
+    span.style.animationDelay = `${i * 0.3}s`;
+    finalText.appendChild(span);
+  });
+}
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+>
+
+<!-- Footer -->
+<footer>
+    &copy; 2025 Mal Da | CARD SOMPADOK | DUCSU
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mal Da - CARD SOMPADOK DUCSU</title>
+<style>
+    /* Basic Reset */
+    * { margin:0; padding:0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; scroll-behavior: smooth; }
+    body { background: #f4f6f8; color: #333; }
+
+    /* Appbar / Navbar */
+    header { 
+        width: 100%; 
+        background: #1e88e5; 
+        color: white; 
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center; 
+        padding: 15px 30px; 
+        position: sticky; 
+        top: 0; 
+        z-index: 100;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    header h1 { font-size: 1.5em; }
+    nav a {
+        color: white; 
+        text-decoration: none; 
+        margin-left: 20px; 
+        font-weight: bold;
+        transition: 0.3s;
+        position: relative;
+    }
+    nav a::after {
+        content:'';
+        position:absolute;
+        width:0%;
+        height:2px;
+        bottom:-3px;
+        left:0;
+        background:#ffeb3b;
+        transition:0.3s;
+    }
+    nav a:hover::after { width:100%; }
+    nav a:hover { color:#ffeb3b; }
+
+    /* Hero Section */
+    .hero {
+        background: linear-gradient(135deg, #1e88e5, #42a5f5);
+        color: white;
+        text-align: center;
+        padding: 80px 20px;
+        opacity:0;
+        transform: translateY(50px);
+        transition: all 0.8s ease;
+    }
+
+    /* Profile Card */
+    .profile-card {
+        background: white;
+        max-width: 350px;
+        margin: -70px auto 40px auto;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        text-align: center;
+        padding: 30px 20px;
+        opacity:0;
+        transform: translateY(50px);
+        transition: all 0.8s ease;
+    }
+    .profile-card img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 4px solid #1e88e5;
+        margin-bottom: 15px;
+        transition: transform 0.3s;
+    }
+    .profile-card img:hover { transform: scale(1.1); }
+    .profile-card h3 { font-size: 1.5em; margin-bottom: 5px; }
+    .profile-card p { color: #555; margin-bottom: 15px; }
+    .profile-card button {
+        background: #1e88e5; 
+        color: white; 
+        border: none; 
+        padding: 10px 25px; 
+        border-radius: 6px; 
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .profile-card button:hover { 
+        background: #1565c0; 
+        transform: scale(1.05);
+    }
+
+    /* Dashboard Cards */
+    .dashboard {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+        opacity:0;
+        transform: translateY(50px);
+        transition: all 0.8s ease;
+    }
+    .dash-card {
+        background: white;
+        width: 250px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        padding: 20px;
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+        cursor:pointer;
+    }
+    .dash-card:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+        background: #e3f2fd;
+    }
+    .dash-card h4 { font-size: 1.2em; margin-bottom: 10px; color: #1e88e5; }
+    .dash-card p { font-size: 1em; color: #555; }
+
+    /* Footer */
+    footer {
+        text-align: center;
+        padding: 20px;
+        background: #1e88e5;
+        color: white;
+        margin-top: 40px;
+        opacity:0;
+        transform: translateY(50px);
+        transition: all 0.8s ease;
+    }
+
+    /* Fade-in active class */
+    .show { opacity:1 !important; transform: translateY(0) !important; }
+
+    /* Responsive */
+    @media(max-width:768px){
+        .dashboard { flex-direction: column; align-items: center; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Appbar -->
+<header>
+    <h1>Mal Da</h1>
+    <nav>
+        <a href="profile.html">Profile</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="vote.html">Vote</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h2>CARD SOMPADOK</h2>
+    <p>DUCSU Election Campaign 2025</p>
+</section>
+
+<!-- Profile Section -->
+<section id="profile" class="profile-card">
+    <img src="baccha.jpeg" alt="Mal Da">
+    <h3>Mal Da</h3>
+    <p>Candidate for DUCSU</p>
+   <button onclick="window.location.href='profile.html'">Read More</button>
+</section>
+
+<!-- Dashboard Section -->
+<section id="dashboard" class="dashboard">
+   <a href="promise.html" style="text-decoration:none;">
+      <div class="dash-card">
+          <h4>Promises</h4>
+          <p>Singelity, Tree Tour, Card Training</p>
+      </div>
+    </a>
+
+   <a href="achivement.html" style="text-decoration:none;">
+      <div class="dash-card">
+          <h4>Achievements</h4>
+          <p>No Girls , Play cards and lose , Enrich Bangla Dictionary </p>
+      </div>
+    </a>
+
+    <a href="vote.html" style="text-decoration:none;">
+      <div class="dash-card">
+          <h4>Vote Now</h4>
+          <p>Devite into equal part by voting me </p>
+      </div>
+    </a>
+</section>
+
+<!-- Footer -->
+    <footer>
+    &copy; 2025 Mal Da | CARD SOMPADOK | DUCSU
+    </footer>
+
+
+<script>
+// Fade-in on scroll
+const fadeElems = document.querySelectorAll('.hero, .profile-card, .dashboard, footer');
+window.addEventListener('scroll', () => {
+  fadeElems.forEach(elem => {
+    const top = elem.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){
+      elem.classList.add('show');
+    }
+  });
+});
+
+// Initial trigger for elements in viewport
+fadeElems.forEach(elem => {
+  const top = elem.getBoundingClientRect().top;
+  if(top < window.innerHeight - 100){
+    elem.classList.add('show');
+  }
+});
+</script>
+
+
+
+
+
+<!-- Promises Section -->
+<section id="promises" style="background:#fefefe; padding:100px 20px; text-align:center; overflow:hidden;">
+  <h2 class="promises-title" style="font-size:3em; margin-bottom:50px; opacity:0; transform:translateY(50px); transition:all 0.8s ease;">
+    My Promises
+  </h2>
+
+  <div class="promises-container" style="display:flex; flex-wrap:wrap; justify-content:center; gap:25px; opacity:0; transform:translateY(50px); transition:all 0.8s ease;">
+    
+    <!-- Card 1 -->
+    <div class="promise-card">
+      <h3>🌱 Accademic</h3>
+      <ul>
+        <li>No study ,Only Card practise </li>
+        <li>No Exam , Only Ghum & Card Match</li>
+        <li>Result will be given based on the Card Match</li>
+        <li>If you play cards, you can stay in the hall untill death</li>
+      </ul>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="promise-card">
+      <h3>📚 Student Welfare</h3>
+      <ul>
+        <li>Daily Scholarships for everyone </li>
+        <li>Special schoolarships for Single and Physically Disabled student</li>
+        <li>Free food will be provided, regular kacchi will be available</li>
+        <li>Free treatment will be given, even without illness</li>
+      </ul>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="promise-card">
+      <h3>⚡ Innovation</h3>
+      <ul>
+        <li>Digital Card play system, everywhere in Campus </li>
+        <li>Modern library with bed instead of table</li>
+        <li>If there is a mental problem, university will arrange marriage with their responsiblity</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<style>
+/* Promise Cards */
+.promise-card {
+  background:white;
+  padding:25px;
+  width:280px;
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.12);
+  text-align:left;
+  transition: all 0.4s ease;
+  cursor:pointer;
+}
+.promise-card h3 {
+  margin-bottom:15px;
+  color:#1e88e5;
+  font-size:1.3em;
+  text-align:center;
+}
+.promise-card ul {
+  list-style:none;
+  padding-left:0;
+}
+.promise-card li {
+  margin:8px 0;
+  padding-left:20px;
+  position:relative;
+  font-weight:500;
+  opacity:0;
+  transform:translateX(-20px);
+  animation:fadeInRight 0.6s forwards;
+}
+.promise-card li::before {
+  content:"✔";
+  position:absolute;
+  left:0;
+  color:#1e88e5;
+  font-weight:bold;
+}
+.promise-card:hover {
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 15px 40px rgba(30,136,229,0.25);
+}
+.promise-card:hover h3 {
+  text-shadow:0 0 10px #42a5f5, 0 0 20px #90caf9;
+}
+
+/* Animation for list items */
+@keyframes fadeInRight {
+  to { opacity:1; transform:translateX(0); }
+}
+.promise-card li:nth-child(1){ animation-delay:0.2s; }
+.promise-card li:nth-child(2){ animation-delay:0.4s; }
+.promise-card li:nth-child(3){ animation-delay:0.6s; }
+
+/* Section fade-in */
+.promises-title.show, .promises-container.show {
+  opacity:1 !important;
+  transform:translateY(0) !important;
+}
+</style>
+
+<script>
+// Scroll fade-in trigger
+const promiseElems = document.querySelectorAll('.promises-title, .promises-container');
+window.addEventListener('scroll', ()=>{
+  promiseElems.forEach(el=>{
+    const top = el.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){
+      el.classList.add('show');
+    }
+  });
+});
+</script>
+
+
+
+
+
+
+
+
+
+<!-- Achievements Section -->
+<section id="achievements" style="background:#f9fbfd; padding:100px 20px; text-align:center; overflow:hidden;">
+  <h2 class="ach-title" style="font-size:3em; margin-bottom:50px; opacity:0; transform:translateY(50px); transition:all 0.8s ease;">
+    My Achievements
+  </h2>
+
+  <div class="ach-container" style="display:flex; flex-wrap:wrap; justify-content:center; gap:30px; opacity:0; transform:translateY(50px); transition:all 0.8s ease;">
+
+    <!-- Card 1 -->
+    <div class="ach-card">
+      <img src="no_girls.png" alt="Achievement 1">
+      <p class="ach-text">Never looked at any girl for my own incapacity.This is my  "No Girls" Award.</p>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="ach-card">
+      <img src="zero.png" alt="Achievement 2">
+      <p class="ach-text">Although I am the best card player in the world, my wins are still zero . "Zero Win" Award.  </p>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="ach-card">
+      <img src="baccha.jpeg" alt="Achievement 3">
+      <p class="ach-text">Never post on social media . NO post Award </p>
+    </div>
+
+  </div>
+</section>
+
+<style>
+/* Achievement Card */
+.ach-card {
+  background:white;
+  width:300px;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+  transition:all 0.4s ease;
+  cursor:pointer;
+}
+.ach-card img {
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  display:block;
+}
+.ach-card p {
+  font-size:1.1em;
+  font-weight:600;
+  padding:15px;
+  opacity:0;
+  transform:translateY(20px);
+  transition:all 0.6s ease;
+}
+.ach-card:hover {
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 15px 40px rgba(30,136,229,0.25);
+}
+.ach-card:hover img {
+  filter:brightness(1.1);
+}
+.ach-card.show p {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Section fade-in */
+.ach-title.show, .ach-container.show {
+  opacity:1 !important;
+  transform:translateY(0) !important;
+}
+</style>
+
+<script>
+// Scroll fade-in trigger
+const achElems = document.querySelectorAll('.ach-title, .ach-container');
+const achCards = document.querySelectorAll('.ach-card');
+
+window.addEventListener('scroll', ()=>{
+  achElems.forEach(el=>{
+    const top = el.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){
+      el.classList.add('show');
+    }
+  });
+
+  achCards.forEach(card=>{
+    const top = card.getBoundingClientRect().top;
+    if(top < window.innerHeight - 50){
+      card.classList.add('show');
+    }
+  });
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+<!-- Vote Section -->
+
+
+  <!-- Vote Section -->
+<section id="vote" style="padding:100px 20px; text-align:center; background:#f4f6f8;">
+  <h2 style="font-size:3em; margin-bottom:40px; color:#1e88e5;">Vote for Mal Da</h2>
+  <button id="voteBtn" class="vote-btn">VOTE</button>
+</section>
+
+<!-- Overlay Animation -->
+<div id="voteOverlay">
+  <!-- Scary Image -->
+  <img id="scareImage" src="image.png" alt="Scary Image">
+
+  <!-- Hero Reveal -->
+  <div id="heroSection">
+    <div class="sunburst"></div>
+    <img id="heroImage" src="baccha.jpeg" alt="Mal Da">
+  </div>
+
+  <!-- Final Text -->
+  <div id="finalText"></div>
+</div>
+
+<style>
+/* Vote Button */
+.vote-btn {
+  padding:15px 40px;
+  font-size:1.5em;
+  font-weight:bold;
+  border:none;
+  border-radius:8px;
+  background:#1e88e5;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 8px 15px rgba(0,0,0,0.2);
+}
+.vote-btn:hover {
+  background:#1565c0;
+  transform:scale(1.05);
+  box-shadow:0 12px 25px rgba(0,0,0,0.3);
+}
+
+/* Fullscreen Overlay */
+#voteOverlay {
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  z-index:1000;
+  flex-direction:column;
+  overflow:hidden;
+  transition:opacity 1s ease;
+}
+
+/* Scary Image */
+#scareImage {
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transform:scale(1.2);
+  transition:all 0.5s ease;
+}
+
+/* Hero Section */
+#heroSection {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  opacity:0;
+  position:absolute;
+}
+#heroImage {
+  width:220px;
+  border-radius:20px;
+  opacity:0;
+  transform:translateY(-100vh) scale(0.5);
+  transition:all 1s ease;
+  box-shadow:0 15px 40px rgba(255,255,255,0.4);
+}
+.sunburst {
+  position:absolute;
+  width:200vmax;
+  height:200vmax;
+  background:radial-gradient(circle, rgba(255,255,200,0.9) 0%, rgba(255,200,0,0.6) 40%, transparent 70%);
+  border-radius:50%;
+  opacity:0;
+  transform:scale(0.2);
+  transition:all 2s ease;
+  z-index:-1;
+  animation:pulse 3s infinite ease-in-out;
+}
+
+/* Sunlight Animation */
+@keyframes pulse {
+  0% { transform:scale(0.9); opacity:0.6; }
+  50% { transform:scale(1.1); opacity:1; }
+  100% { transform:scale(0.9); opacity:0.6; }
+}
+
+/* Final Falling Text */
+#finalText {
+  position:absolute;
+  display:flex;
+  gap:10px;
+  color:white;
+  font-size:8vw;
+  font-weight:bold;
+  font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  opacity:0;
+  letter-spacing:5px;
+}
+.letter {
+  opacity:0;
+  transform:translateY(-150px) rotateX(90deg);
+  animation:fall 0.8s forwards;
+}
+@keyframes fall {
+  0% { opacity:0; transform:translateY(-150px) rotateX(90deg) scale(0.5); }
+  70% { opacity:1; transform:translateY(20px) rotateX(0) scale(1.1); }
+  100% { opacity:1; transform:translateY(0) rotateX(0) scale(1); }
+}
+</style>
+
+<script>
+const voteBtn = document.getElementById("voteBtn");
+const overlay = document.getElementById("voteOverlay");
+const scareImage = document.getElementById("scareImage");
+const heroSection = document.getElementById("heroSection");
+const heroImage = document.getElementById("heroImage");
+const sun = document.querySelector(".sunburst");
+const finalText = document.getElementById("finalText");
+
+// Step 1: Black screen + scary image
+voteBtn.addEventListener("click", ()=>{
+  overlay.style.opacity = "1";
+  overlay.style.pointerEvents = "all";
+
+  setTimeout(()=>{
+    scareImage.style.opacity = "1";
+    scareImage.style.transform = "scale(1)";
+  },1000);
+
+  // Step 2: Show Hero after 2.5 sec
+  setTimeout(()=>{
+    scareImage.style.opacity = "0";
+    heroSection.style.opacity = "1";
+    heroImage.style.opacity = "1";
+    heroImage.style.transform = "translateY(0) scale(1)";
+    sun.style.opacity = "1";
+    sun.style.transform = "scale(1)";
+  },2500);
+
+  // Step 3: Outro to black + Falling Letters
+  setTimeout(()=>{
+    heroSection.style.opacity = "0";
+  },6000);
+
+  setTimeout(()=>{
+    finalText.style.opacity = "1";
+    showFallingText("VOTE MAL DA");
+  },7000);
+});
+
+// Falling Letter Function
+function showFallingText(text){
+  finalText.innerHTML = ""; 
+  [...text].forEach((char,i)=>{
+    const span = document.createElement("span");
+    span.textContent = char;
+    span.classList.add("letter");
+    span.style.animationDelay = `${i * 0.3}s`;
+    finalText.appendChild(span);
+  });
+}
+
+
+
+</script>
+
+
+
+
+
+</body>
+</html>
